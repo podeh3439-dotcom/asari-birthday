@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Asari Adowa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:linear-gradient(135deg,#6bd66b,#c8ffd4);
+font-family:'Poppins',sans-serif;
+color:#145214;
+overflow-x:hidden;
+}
+
+/* Opening screen */
+
+#opening{
+position:fixed;
+width:100%;
+height:100vh;
+background:linear-gradient(#2e8b57,#98fb98);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-family:'Great Vibes',cursive;
+font-size:3em;
+z-index:10;
+animation:fadeOut 3s forwards;
+animation-delay:3s;
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+/* Envelope */
+
+#envelopeScreen{
+position:fixed;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.envelope{
+width:240px;
+height:150px;
+background:white;
+position:relative;
+cursor:pointer;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.flap{
+position:absolute;
+top:0;
+width:0;
+height:0;
+border-left:120px solid transparent;
+border-right:120px solid transparent;
+border-top:75px solid white;
+transform-origin:top;
+transition:transform 1s ease;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.open-text{
+margin-top:20px;
+font-size:1.4em;
+}
+
+/* Main content */
+
+.container{
+max-width:750px;
+margin:auto;
+padding:80px 20px;
+text-align:center;
+display:none;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:3.5em;
+color:#0b6623;
+margin-bottom:40px;
+}
+
+/* Message */
+
+.message{
+background:white;
+padding:30px;
+border-radius:15px;
+line-height:1.7em;
+font-size:1.1em;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+text-align:left;
+white-space:pre-wrap;
+}
+
+/* Image */
+
+img{
+margin-top:40px;
+width:80%;
+max-width:450px;
+border-radius:20px;
+border:5px solid #6bd66b;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Ending */
+
+.ending{
+margin-top:50px;
+font-family:'Great Vibes',cursive;
+font-size:2.2em;
+color:#0b6623;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #7fff7f;}
+to{text-shadow:0 0 25px #00ff7f,0 0 40px white;}
+}
+
+/* Petals */
+
+.petal{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Confetti */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+background:red;
+top:50%;
+left:50%;
+opacity:0.8;
+animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall{
+to{
+transform:translateY(100vh) rotate(720deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+For Asari ❤️
+</div>
+
+<div id="envelopeScreen">
+<div class="envelope" id="envelope" onclick="openLetter()">
+<div class="flap"></div>
+</div>
+<div class="open-text">Click your surprise 🎁</div>
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="content">
+
+<h1>Happy Birthday Asari Adowa 🎉</h1>
+
+<div class="message">
+Happy Birthday to ASARI ADOWA FAVOUR ELFRIDAH! 🎉✨ Today, we celebrate you,the bold, beautiful, and unapologetically unique person yu are. May this year bring you endless blessings, happiness, and everything your heart desires. You’re truly rare, even if you drive me crazy sometimes. 😅💕
+
+Honestly, when we first met, I wasn’t your biggest fan,I kinda hated you,you were so talkative and a little rude (LOL, don’t beatme 🤭), and I thought, “Who is this one Kwanu ?” But as time went on, I got to see the real you(you are crazy,fun and smart),someone with a big heart, a crazy sense of humor, and a vibe I couldn’t resist. Now, I can’t imagine life without yuu.
+
+You’ve taught me patience (😂) and shown me the beauty of embracing people for who they are. I admire your confidence, your energy, your rudeness and the way you never back down. You’re one of a kind, and I’m lucky to call you my friend.
+
+So, here’s to you,madam 🥂 May your day be filled with love, laughter, and all the things that make you happy. Keep shining, keep thriving, and keep being your fabulous self. Love you loads! 🎂🎁🎈
+</div>
+
+<img src="asari.jpg" alt="Asari picture">
+
+<div class="ending">
+Have the most wonderful day and always remember, Shalom loves you ❤️
+</div>
+
+</div>
+
+<script>
+
+function openLetter(){
+
+document.getElementById("envelope").classList.add("open")
+
+createConfetti()
+
+setTimeout(()=>{
+document.getElementById("envelopeScreen").style.display="none"
+document.getElementById("content").style.display="block"
+document.getElementById("music").play()
+},1000)
+
+}
+
+/* Petals */
+
+function createPetal(){
+const petal=document.createElement("div")
+petal.classList.add("petal")
+petal.innerHTML="🌸"
+petal.style.left=Math.random()*100+"vw"
+petal.style.animationDuration=(Math.random()*5+5)+"s"
+document.body.appendChild(petal)
+setTimeout(()=>petal.remove(),9000)
+}
+
+setInterval(createPetal,700)
+
+/* Confetti burst */
+
+function createConfetti(){
+
+for(let i=0;i<120;i++){
+
+const conf=document.createElement("div")
+conf.classList.add("confetti")
+
+const colors=["#ff4d4d","#ffd700","#7fff00","#00bfff","#ff69b4"]
+conf.style.background=colors[Math.floor(Math.random()*colors.length)]
+
+conf.style.left=Math.random()*100+"vw"
+
+conf.style.animationDuration=(Math.random()*2+2)+"s"
+
+document.body.appendChild(conf)
+
+setTimeout(()=>conf.remove(),3000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
